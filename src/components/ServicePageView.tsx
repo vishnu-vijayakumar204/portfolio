@@ -37,8 +37,8 @@ export default function ServicePageView({ page }: { page: ServicePage }) {
 
       <PageHero>
         <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Freelance", href: "/freelance" }, { name: page.metaTitle }]} />
-        <p className="mb-4 text-sm font-semibold text-primary">{page.eyebrow}</p>
-        <h1 className="mb-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{page.h1}</h1>
+        <p className="mb-4 font-mono text-sm text-muted-foreground">{page.eyebrow}</p>
+        <h1 className="mb-6 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">{page.h1}</h1>
         <p className="mb-8 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">{page.intro}</p>
         <div className="flex flex-wrap gap-3">
           <ButtonLink href={CONTACT_HREF}>
@@ -53,7 +53,7 @@ export default function ServicePageView({ page }: { page: ServicePage }) {
         <div className="grid gap-5 sm:grid-cols-2">
           {page.build.map((b) => (
             <Card key={b.title} as="article">
-              <h3 className="mb-2 font-bold text-foreground">{b.title}</h3>
+              <h3 className="mb-2 font-medium text-foreground">{b.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{b.body}</p>
             </Card>
           ))}
@@ -73,8 +73,8 @@ export default function ServicePageView({ page }: { page: ServicePage }) {
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {page.approach.steps.map((s, i) => (
               <li key={s.title}>
-                <span className="mb-2 block text-4xl font-extrabold text-primary" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mb-1 font-bold text-foreground">{s.title}</h3>
+                <span className="mb-2 block font-mono text-2xl font-normal text-muted-foreground" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mb-1 font-medium text-foreground">{s.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{s.body}</p>
               </li>
             ))}
@@ -87,7 +87,7 @@ export default function ServicePageView({ page }: { page: ServicePage }) {
         <div className="grid gap-5 md:grid-cols-2">
           {page.experience.map((e) => (
             <Card key={e.title} as="article">
-              <h3 className="mb-2 font-bold text-foreground">{e.title}</h3>
+              <h3 className="mb-2 font-medium text-foreground">{e.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{e.body}</p>
             </Card>
           ))}
@@ -100,10 +100,10 @@ export default function ServicePageView({ page }: { page: ServicePage }) {
           <div className="grid gap-5 md:grid-cols-2">
             {studies.map((c) => (
               <Card key={c!.slug} as="article" className="flex flex-col">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">{c!.category}</p>
-                <h3 className="mb-2 text-lg font-bold text-foreground">{c!.title}</h3>
+                <p className="mb-2 font-mono text-xs text-muted-foreground">{c!.category}</p>
+                <h3 className="mb-2 text-lg font-medium text-foreground">{c!.title}</h3>
                 <p className="mb-4 flex-1 text-sm leading-relaxed text-muted-foreground">{c!.whatItIs}</p>
-                <Link href={caseStudyPath(c!.slug)} data-track="project_click" data-track-label={c!.title} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+                <Link href={caseStudyPath(c!.slug)} data-track="project_click" data-track-label={c!.title} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline">
                   Read the case study <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </Card>

@@ -73,9 +73,9 @@ export default function FreelancePage() {
       />
 
       <PageHero>
-        <p className="mb-4 text-sm font-semibold text-primary">Technical Lead at Myntra · Part-time engagements</p>
-        <h1 className="mb-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-6xl">
-          Senior product engineering, <span className="text-primary">without another full-time hire.</span>
+        <p className="mb-4 font-mono text-sm text-muted-foreground">Technical Lead at Myntra · Part-time engagements</p>
+        <h1 className="mb-6 text-4xl font-medium leading-tight tracking-tight sm:text-5xl md:text-6xl">
+          Senior product engineering, without another full-time hire.
         </h1>
         <p className="mb-4 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
           I&apos;m a Technical Lead at Myntra and take on a small number of part-time product engineering
@@ -98,16 +98,16 @@ export default function FreelancePage() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {HELP.map((h) => (
             <Card key={h.title} as="article">
-              <h3 className="mb-2 font-bold text-foreground">{h.title}</h3>
+              <h3 className="mb-2 font-medium text-foreground">{h.title}</h3>
               <p className="mb-3 text-sm leading-relaxed text-muted-foreground">{h.body}</p>
-              <Link href={h.href} className="inline-flex min-h-8 items-center gap-1 text-sm font-semibold text-primary hover:underline">
+              <Link href={h.href} className="inline-flex min-h-8 items-center gap-1 text-sm font-medium text-foreground hover:text-primary">
                 {h.cta ?? "Learn more"} <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </Card>
           ))}
         </div>
         <div className="mt-10">
-          <h3 className="mb-3 text-sm font-semibold uppercase tracking-widest text-muted-foreground">Typical engagements</h3>
+          <h3 className="mb-3 text-sm font-medium text-muted-foreground">Typical engagements</h3>
           <ul className="flex flex-wrap gap-2">{TYPICAL.map((t) => (<li key={t}><Pill>{t}</Pill></li>))}</ul>
         </div>
       </Section>
@@ -118,11 +118,11 @@ export default function FreelancePage() {
           {OWN_PRODUCTS.map((c) => (
             <Card key={c.slug} as="article" className="grid gap-5 md:grid-cols-[1fr_auto] md:items-center">
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">
+                <p className="mb-2 font-mono text-xs text-muted-foreground">
                   {c.category}
-                  {c.wip && <span className="ml-3 rounded-full border border-[var(--amber-border)] bg-[var(--amber-bg)] px-2 py-0.5 text-[10px] text-[var(--amber)]">WIP</span>}
+                  {c.wip && <span className="ml-3 font-mono text-xs text-muted-foreground">WIP</span>}
                 </p>
-                <h3 className="mb-2 text-xl font-bold"><span aria-hidden="true">{c.emoji}</span> {c.title}</h3>
+                <h3 className="mb-2 text-xl font-medium">{c.title}</h3>
                 <p className="mb-3 leading-relaxed text-muted-foreground">{c.whatItIs}</p>
                 <p className="text-xs text-muted-foreground">{c.tech.join(" · ")}</p>
               </div>
@@ -137,10 +137,10 @@ export default function FreelancePage() {
         <div className="grid gap-4 md:grid-cols-3">
           {CLIENT_WORK.map((w) => (
             <Card key={w.title} as="article" className="!p-5">
-              <h3 className="mb-1 font-semibold text-foreground">{w.title}</h3>
+              <h3 className="mb-1 font-medium text-foreground">{w.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{w.whatIDid}</p>
               {w.caseStudy && (
-                <Link href={w.caseStudy} className="mt-3 inline-flex min-h-8 items-center gap-1 text-sm font-semibold text-primary hover:underline">
+                <Link href={w.caseStudy} className="mt-3 inline-flex min-h-8 items-center gap-1 text-sm font-medium text-foreground hover:text-primary">
                   Case study <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               )}
@@ -154,7 +154,7 @@ export default function FreelancePage() {
         <div className="grid gap-5 sm:grid-cols-2">
           {WHY.map((w) => (
             <Card key={w.title} as="article">
-              <h3 className="mb-2 font-bold text-foreground">{w.title}</h3>
+              <h3 className="mb-2 font-medium text-foreground">{w.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{w.body}</p>
             </Card>
           ))}
@@ -166,8 +166,8 @@ export default function FreelancePage() {
         <ol className="grid gap-8 md:grid-cols-3">
           {PROCESS.map((p) => (
             <li key={p.n}>
-              <span className="mb-3 block text-5xl font-extrabold text-primary" aria-hidden="true">{p.n}</span>
-              <h3 className="mb-2 font-bold text-foreground">{p.title}</h3>
+              <span className="mb-3 block font-mono text-2xl font-normal text-muted-foreground" aria-hidden="true">{p.n}</span>
+              <h3 className="mb-2 font-medium text-foreground">{p.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{p.body}</p>
             </li>
           ))}

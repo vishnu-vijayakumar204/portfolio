@@ -41,9 +41,9 @@ export function SectionHeading({
   return (
     <div className="mb-10 max-w-2xl md:mb-12">
       {eyebrow && (
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary">{eyebrow}</p>
+        <p className="mb-3 font-mono text-sm text-muted-foreground">{eyebrow}</p>
       )}
-      <h2 id={id} className="text-3xl font-extrabold leading-tight md:text-4xl">
+      <h2 id={id} className="text-3xl font-medium leading-tight tracking-tight md:text-4xl">
         {title}
       </h2>
       {sub && <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{sub}</p>}
@@ -52,7 +52,7 @@ export function SectionHeading({
 }
 
 const BUTTON_BASE =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-base";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium transition-[opacity,transform,background-color,border-color] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-base";
 
 export function ButtonLink({
   href,
@@ -69,8 +69,8 @@ export function ButtonLink({
 }) {
   const style =
     variant === "primary"
-      ? `${BUTTON_BASE} bg-primary text-primary-foreground shadow-lg hover:-translate-y-0.5 hover:shadow-xl`
-      : `${BUTTON_BASE} border border-border text-foreground hover:border-primary hover:text-primary`;
+      ? `${BUTTON_BASE} bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98]`
+      : `${BUTTON_BASE} border border-border bg-card text-foreground hover:bg-muted`;
   const cls = `${style} ${className}`;
   const track = { "data-track": external ? "external_product_click" : "cta_click", "data-track-label": href };
   if (external) {
@@ -90,7 +90,7 @@ export function ButtonLink({
 
 export function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+    <span className="inline-block rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">
       {children}
     </span>
   );
@@ -107,7 +107,7 @@ export function Card({
 }) {
   return (
     <Tag
-      className={`rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg ${className}`}
+      className={`rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/25 ${className}`}
     >
       {children}
     </Tag>
@@ -118,8 +118,8 @@ export function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-3">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 leading-relaxed text-foreground/80">
-          <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+        <li key={item} className="flex gap-3 leading-relaxed text-secondary-foreground">
+          <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-muted-foreground" />
           <span>{item}</span>
         </li>
       ))}
@@ -133,7 +133,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
     <div className="divide-y divide-border rounded-2xl border border-border bg-card">
       {items.map((f) => (
         <details key={f.q} className="group px-5 py-4 sm:px-6">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-medium text-foreground focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
             {f.q}
             <ChevronRight
               size={18}
@@ -160,7 +160,7 @@ export function Breadcrumbs({ items }: { items: { name: string; href?: string }[
                 {it.name}
               </Link>
             ) : (
-              <span aria-current="page" className="text-foreground/80">
+              <span aria-current="page" className="text-secondary-foreground">
                 {it.name}
               </span>
             )}
@@ -182,8 +182,8 @@ export function CtaBand({
 }) {
   return (
     <Section tone="muted">
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 className="mb-4 text-3xl font-extrabold leading-tight md:text-4xl">{title}</h2>
+      <div className="max-w-2xl">
+        <h2 className="mb-4 text-3xl font-medium leading-tight tracking-tight md:text-4xl">{title}</h2>
         <p className="mb-8 text-lg text-muted-foreground">{body}</p>
         <ButtonLink href={CONTACT_HREF}>
           {label} <ArrowRight size={16} aria-hidden="true" />

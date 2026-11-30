@@ -27,7 +27,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 function Block({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <section className="mb-12">
-      <h2 className="mb-4 text-2xl font-extrabold">{label}</h2>
+      <h2 className="mb-4 text-2xl font-medium">{label}</h2>
       {children}
     </section>
   );
@@ -37,8 +37,8 @@ function Items({ items }: { items: string[] }) {
   return (
     <ul className="space-y-3">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 leading-relaxed text-foreground/80">
-          <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+        <li key={item} className="flex gap-3 leading-relaxed text-secondary-foreground">
+          <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground" />
           <span style={todoStyle(item)}>{item}</span>
         </li>
       ))}
@@ -71,15 +71,15 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
       />
       <PageHero>
         <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Projects", href: "/#projects" }, { name: study.title }]} />
-        <p className="mb-4 text-sm font-semibold text-primary">
-          <span aria-hidden="true">{study.emoji}</span> Case study · {study.category}
+        <p className="mb-4 font-mono text-sm text-muted-foreground">
+          Case study · {study.category}
           {study.wip && (
-            <span className="ml-3 inline-flex items-center gap-1 rounded-full border border-[var(--amber-border)] bg-[var(--amber-bg)] px-2.5 py-0.5 align-middle text-[11px] font-semibold text-[var(--amber)]">
+            <span className="ml-3 inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
               <Clock size={11} aria-hidden="true" /> WIP
             </span>
           )}
         </p>
-        <h1 className="mb-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{study.title}</h1>
+        <h1 className="mb-5 text-4xl font-medium leading-tight tracking-tight sm:text-5xl">{study.title}</h1>
         <p className="mb-8 max-w-3xl text-lg leading-relaxed text-muted-foreground">{study.whatItIs}</p>
         <ButtonLink href={study.liveUrl} external>View live site</ButtonLink>
       </PageHero>
@@ -88,7 +88,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         <div className="max-w-3xl">
           {problem.length > 0 && (
             <Block label="The problem">
-              {problem.map((s) => (<p key={s} className="leading-relaxed text-foreground/80" style={todoStyle(s)}>{s}</p>))}
+              {problem.map((s) => (<p key={s} className="leading-relaxed text-secondary-foreground" style={todoStyle(s)}>{s}</p>))}
             </Block>
           )}
           {built.length > 0 && (<Block label="What I built"><Items items={built} /></Block>)}
@@ -98,7 +98,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           {why.length > 0 && (
             <Block label="Why this matters">
               {why.map((s) => (
-                <p key={s} className="rounded-2xl border border-primary/20 bg-primary/5 p-6 text-lg leading-relaxed text-foreground/80" style={todoStyle(s)}>{s}</p>
+                <p key={s} className="rounded-2xl border border-border bg-card p-6 text-lg leading-relaxed text-secondary-foreground" style={todoStyle(s)}>{s}</p>
               ))}
             </Block>
           )}
@@ -110,7 +110,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           </Block>
 
           <aside className="rounded-2xl border border-border bg-card p-6" aria-label="Related pages">
-            <p className="mb-3 text-sm font-semibold text-foreground">Need something similar?</p>
+            <p className="mb-3 text-sm font-medium text-foreground">Need something similar?</p>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href={study.service.href} className="inline-flex min-h-8 items-center gap-1.5 font-medium text-primary hover:underline">
