@@ -49,18 +49,18 @@ export default function Experience() {
       style={{ backgroundColor: "color-mix(in srgb, var(--muted) 50%, var(--background))" }}
     >
       <div className="mx-auto max-w-4xl">
-        <div className="mb-14 text-center">
-          <h2 className="mb-4 text-4xl font-extrabold md:text-5xl">
-            Work <span className="text-primary">Experience</span>
+        <div className="mb-12">
+          <h2 className="mb-4 text-3xl font-medium tracking-tight md:text-4xl">
+            Work experience
           </h2>
-          <p className="text-lg text-muted-foreground">7+ years of impact across product, scale, and performance.</p>
+          <p className="text-lg text-muted-foreground">7+ years across product, scale and performance</p>
         </div>
 
         <ol className="relative space-y-6 sm:space-y-8">
           <span
             aria-hidden="true"
             className="absolute bottom-2 left-4 top-2 hidden w-px sm:block"
-            style={{ background: "linear-gradient(to bottom, var(--primary), color-mix(in srgb, var(--primary) 15%, transparent))" }}
+            style={{ background: "var(--border)" }}
           />
           {EXPERIENCES.map((exp, index) => {
             const open = openIndex === index;
@@ -69,16 +69,13 @@ export default function Experience() {
               <li key={exp.company} className="relative sm:pl-14">
                 <span aria-hidden="true" className="absolute left-0 top-5 hidden h-8 w-8 items-center justify-center sm:flex">
                   {exp.current ? (
-                    <>
-                      <span className="absolute inline-block h-4 w-4 rounded-full bg-primary/40 motion-safe:animate-ping" />
-                      <span className="relative inline-block h-3 w-3 rounded-full bg-primary" />
-                    </>
+                    <span className="relative inline-block h-3 w-3 rounded-full bg-primary" />
                   ) : (
                     <span className="inline-block h-3 w-3 rounded-full bg-muted-foreground" />
                   )}
                 </span>
 
-                <div className={`overflow-hidden rounded-2xl border bg-card ${exp.current ? "border-primary/30" : "border-border"}`}>
+                <div className={`overflow-hidden rounded-2xl border bg-card ${exp.current ? "border-foreground/20" : "border-border"}`}>
                   <h3>
                     <button
                       type="button"
@@ -89,13 +86,13 @@ export default function Experience() {
                     >
                       <span className="min-w-0 flex-1">
                         <span className="mb-1 flex flex-wrap items-center gap-2">
-                          <span className="text-lg font-bold text-foreground">{exp.role}</span>
+                          <span className="text-lg font-medium text-foreground">{exp.role}</span>
                           {exp.current && (
-                            <span className="rounded-full border border-primary/30 bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary">Current</span>
+                            <span className="font-mono text-xs text-muted-foreground">Current</span>
                           )}
                         </span>
                         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-                          <span className={exp.current ? "font-semibold text-primary" : ""}>{exp.company}</span>
+                          <span className={exp.current ? "text-foreground" : ""}>{exp.company}</span>
                           <span aria-hidden="true">·</span>
                           <span>{exp.location}</span>
                           <span aria-hidden="true">·</span>
@@ -105,7 +102,7 @@ export default function Experience() {
                       <ChevronDown
                         size={18}
                         aria-hidden="true"
-                        className={`mt-1 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:text-foreground ${open ? "rotate-180" : ""}`}
+                        className={`mt-1 shrink-0 text-muted-foreground transition-transform group-hover:text-foreground ${open ? "rotate-180" : ""}`}
                       />
                     </button>
                   </h3>
@@ -120,19 +117,19 @@ export default function Experience() {
                     <div className="overflow-hidden">
                       <div className="border-t border-border px-5 pb-6 sm:px-6">
                         <p className="mb-5 mt-4 text-sm leading-relaxed text-muted-foreground">{exp.summary}</p>
-                        <h4 className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Key Achievements</h4>
+                        <h4 className="mb-3 text-xs font-medium text-muted-foreground">Key achievements</h4>
                         <ul className="mb-6 space-y-2">
                           {exp.achievements.map((a) => (
-                            <li key={a} className="flex items-start gap-2 text-sm text-foreground/80">
-                              <span aria-hidden="true" className="mt-1 shrink-0 text-primary">▹</span>
+                            <li key={a} className="flex items-start gap-2 text-sm text-secondary-foreground">
+                              <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted-foreground" />
                               <span>{a}</span>
                             </li>
                           ))}
                         </ul>
-                        <h4 className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Stack</h4>
+                        <h4 className="mb-3 text-xs font-medium text-muted-foreground">Stack</h4>
                         <ul className="flex flex-wrap gap-2">
                           {exp.tech.map((t) => (
-                            <li key={t} className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">{t}</li>
+                            <li key={t} className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">{t}</li>
                           ))}
                         </ul>
                       </div>

@@ -14,7 +14,7 @@ export default function Footer() {
     <footer className="border-t border-border bg-background px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <span className="block text-xl font-extrabold text-primary">VV</span>
+          <span className="block text-lg font-medium text-foreground">Vishnu Vijayakumar</span>
           <p className="mt-2 max-w-xs text-sm text-muted-foreground">
             Technical Lead at Myntra. Part-time freelance &amp; contract product engineering through Deviza Labs.
           </p>
@@ -29,7 +29,7 @@ export default function Footer() {
                 href={href}
                 aria-label={label}
                 {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <Icon size={19} aria-hidden="true" />
               </a>
@@ -38,7 +38,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Services">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-foreground">Services</p>
+          <p className="mb-3 text-xs font-medium text-foreground">Services</p>
           <ul className="space-y-1">
             <li><Link href="/freelance" className={linkCls}>Part-time engagements</Link></li>
             {SERVICE_PAGES.map((s) => (
@@ -48,7 +48,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Explore">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-foreground">Explore</p>
+          <p className="mb-3 text-xs font-medium text-foreground">Explore</p>
           <ul className="space-y-1">
             <li><Link href="/#projects" className={linkCls}>Projects</Link></li>
             <li><Link href="/case-studies/travelvisastack" className={linkCls}>TravelVisaStack case study</Link></li>

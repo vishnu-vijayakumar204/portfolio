@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Clock } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { OWN_PRODUCTS, CLIENT_WORK, caseStudyPath } from "@/data/caseStudies";
 
-const LABEL = "mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground";
+const LABEL = "mb-1 text-xs font-medium text-muted-foreground";
 
 export default function Projects() {
   return (
@@ -12,9 +12,9 @@ export default function Projects() {
       style={{ backgroundColor: "var(--background)" }}
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="mb-4 text-4xl font-extrabold md:text-5xl">
-            Featured <span className="text-primary">Projects</span>
+        <div className="mb-12 max-w-2xl">
+          <h2 className="mb-4 text-3xl font-medium tracking-tight md:text-4xl">
+            Featured projects
           </h2>
           <p className="text-lg text-muted-foreground">
             I don&apos;t just code tickets. I can take a product from idea to production. These three I
@@ -27,24 +27,23 @@ export default function Projects() {
           {OWN_PRODUCTS.map((p) => (
             <article
               key={p.slug}
-              className="flex flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+              className="flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/25"
             >
-              <div className="mb-4 flex items-start justify-between gap-3">
-                <span className="text-4xl" aria-hidden="true">{p.emoji}</span>
-                <div className="flex flex-wrap justify-end gap-2">
+              <div className="mb-4 flex items-start justify-start gap-3">
+                                <div className="flex flex-wrap justify-start gap-3">
                   {p.wip && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--amber-border)] bg-[var(--amber-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--amber)]">
-                      <Clock size={11} aria-hidden="true" /> WIP
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
+                      WIP
                     </span>
                   )}
-                  <span className="rounded-full border border-[var(--amber-border)] bg-[var(--amber-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--amber)]">
-                    Own Product
+                  <span className="font-mono text-xs text-muted-foreground">
+                    Own product
                   </span>
                 </div>
               </div>
 
-              <h3 className="mb-1 text-xl font-bold text-foreground">{p.title}</h3>
-              <p className="mb-4 text-xs font-medium text-primary">{p.category}</p>
+              <h3 className="mb-1 text-xl font-medium text-foreground">{p.title}</h3>
+              <p className="mb-4 font-mono text-xs text-muted-foreground">{p.category}</p>
 
               <div className="mb-4 flex-1 space-y-3 text-sm leading-relaxed">
                 <div>
@@ -73,7 +72,7 @@ export default function Projects() {
 
               <ul className="mb-5 flex flex-wrap gap-2" aria-label={`${p.title} technologies`}>
                 {p.tech.map((t) => (
-                  <li key={t} className="rounded-full border border-primary/15 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">{t}</li>
+                  <li key={t} className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">{t}</li>
                 ))}
               </ul>
 
@@ -84,7 +83,7 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   data-track="external_product_click"
                   data-track-label={p.title}
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground hover:text-primary"
                   aria-label={`View ${p.title} live (opens in a new tab)`}
                 >
                   View live <ArrowUpRight size={14} aria-hidden="true" />
@@ -93,7 +92,7 @@ export default function Projects() {
                   href={caseStudyPath(p.slug)}
                   data-track="project_click"
                   data-track-label={p.title}
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-foreground/80 hover:text-foreground"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-secondary-foreground hover:text-foreground"
                   aria-label={`Read the ${p.title} case study`}
                 >
                   Case study <ArrowRight size={14} aria-hidden="true" />
@@ -105,17 +104,16 @@ export default function Projects() {
 
         {/* Client work */}
         <div className="mt-16">
-          <h3 className="mb-2 text-2xl font-extrabold">Client work</h3>
+          <h3 className="mb-2 text-2xl font-medium tracking-tight">Client work</h3>
           <p className="mb-8 text-muted-foreground">Problem, what I did, technology, outcome.</p>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {CLIENT_WORK.map((w) => (
               <article
                 key={w.title}
-                className="flex flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+                className="flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/25"
               >
                 <div className="mb-3 flex items-center gap-3">
-                  <span className="text-3xl" aria-hidden="true">{w.emoji}</span>
-                  <h4 className="text-lg font-bold text-foreground">{w.title}</h4>
+                                    <h4 className="text-lg font-medium text-foreground">{w.title}</h4>
                 </div>
                 <dl className="mb-4 flex-1 space-y-3 text-sm leading-relaxed">
                   {w.problem && (
@@ -147,7 +145,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       data-track="external_product_click"
                       data-track-label={w.title}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground hover:text-primary"
                       aria-label={`View ${w.title} live (opens in a new tab)`}
                     >
                       View live <ArrowUpRight size={14} aria-hidden="true" />
@@ -158,7 +156,7 @@ export default function Projects() {
                       href={w.caseStudy}
                       data-track="project_click"
                       data-track-label={w.title}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-foreground/80 hover:text-foreground"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-secondary-foreground hover:text-foreground"
                       aria-label={`Read the ${w.title} case study`}
                     >
                       Case study <ArrowRight size={14} aria-hidden="true" />

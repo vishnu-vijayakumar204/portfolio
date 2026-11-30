@@ -19,8 +19,8 @@ const HELP_OPTIONS = [
 const TIMELINE_OPTIONS = ["As soon as possible", "Within a month", "In 1–3 months", "Just exploring"];
 
 const FIELD =
-  "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/50";
-const LABEL = "mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted-foreground";
+  "w-full rounded-lg border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/50";
+const LABEL = "mb-2 block text-sm font-medium text-muted-foreground";
 
 const INITIAL = { name: "", email: "", company: "", building: "", help: "", timeline: "", budget: "" };
 
@@ -63,9 +63,9 @@ export default function Contact({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) 
       style={{ backgroundColor: "color-mix(in srgb, var(--muted) 50%, var(--background))" }}
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <H className="mb-4 text-4xl font-extrabold md:text-5xl">
-            Tell me about <span className="text-primary">your project</span>
+        <div className="mb-12 max-w-2xl">
+          <H className="mb-4 text-3xl font-medium tracking-tight md:text-4xl">
+            Tell me about your project
           </H>
           <p className="text-lg text-muted-foreground">
             Need senior engineering capacity without hiring another full-time engineer? Tell me what
@@ -86,25 +86,23 @@ export default function Contact({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) 
               { icon: MapPin, label: "Based in", value: "Bengaluru, India · working remotely", href: undefined },
             ].map(({ icon: Icon, label, value, href }) => (
               <div key={label} className="flex items-center gap-4 rounded-xl border border-border bg-card p-4">
-                <div className="shrink-0 rounded-lg bg-primary/10 p-2.5">
-                  <Icon size={18} className="text-primary" aria-hidden="true" />
-                </div>
+                <Icon size={18} strokeWidth={1.5} className="shrink-0 text-muted-foreground" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="mb-0.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
+                  <p className="mb-1 text-xs font-medium text-muted-foreground">{label}</p>
                   {href ? (
-                    <a href={href} className="break-words text-sm text-foreground/80 transition-colors hover:text-primary">
+                    <a href={href} className="break-words text-sm text-secondary-foreground transition-colors hover:text-primary">
                       {value}
                     </a>
                   ) : (
-                    <p className="text-sm text-foreground/80">{value}</p>
+                    <p className="text-sm text-secondary-foreground">{value}</p>
                   )}
                 </div>
               </div>
             ))}
 
-            <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4">
-              <span aria-hidden="true" className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
-              <p className="text-sm text-primary">
+            <div className="flex items-start gap-3 py-2">
+              <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" />
+              <p className="font-mono text-xs text-muted-foreground">
                 Open to a few part-time engagements. Not available for full-time roles.
               </p>
             </div>
@@ -156,7 +154,7 @@ export default function Contact({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) 
 
             <button
               type="submit"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition-[opacity,transform] hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Start a project <Send size={16} aria-hidden="true" />
             </button>

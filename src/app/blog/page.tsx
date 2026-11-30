@@ -20,7 +20,7 @@ export default function BlogIndex() {
   return (
     <>
       <PageHero>
-        <h1 className="mb-4 text-4xl font-extrabold tracking-tight sm:text-5xl">Blog</h1>
+        <h1 className="mb-4 text-4xl font-medium tracking-tight sm:text-5xl">Blog</h1>
         <p className="max-w-2xl text-lg text-muted-foreground">
           Engineering notes on building and shipping React, Next.js and React Native products.
         </p>
@@ -37,7 +37,7 @@ export default function BlogIndex() {
             {posts.map((p) => (
               <Card key={p.slug} as="article">
                 <time dateTime={p.date} className="text-xs text-muted-foreground">{p.date}</time>
-                <h2 className="mb-2 mt-1 text-xl font-bold">
+                <h2 className="mb-2 mt-1 text-xl font-medium">
                   <Link href={`/blog/${p.slug}`} className="hover:text-primary">{p.title}</Link>
                 </h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">{p.description}</p>

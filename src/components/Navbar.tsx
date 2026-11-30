@@ -46,17 +46,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 transition-colors duration-200 ${
+      className={`fixed left-0 right-0 top-0 z-50 transition-colors ${
         scrolled || mobileOpen ? "border-b border-border bg-background/90 backdrop-blur-md" : ""
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <Link href="/" aria-label="Vishnu Vijayakumar, home" className="inline-flex min-h-11 items-center">
-            <span className="text-2xl font-extrabold text-primary">VV</span>
+            <span className="text-base font-medium text-foreground">Vishnu Vijayakumar</span>
           </Link>
 
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -64,7 +64,7 @@ export default function Navbar() {
                 className="group relative inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
               >
                 {link.label}
-                <span aria-hidden="true" className="absolute bottom-2 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
+                <span aria-hidden="true" className="absolute bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-foreground transition-transform duration-200 group-hover:scale-x-100" />
               </Link>
             ))}
           </nav>
@@ -75,7 +75,7 @@ export default function Navbar() {
               href={CTA_HREF}
               data-track="cta_click"
               data-track-label="navbar"
-              className="hidden items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:inline-flex"
+              className="hidden h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-[opacity,transform] hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:inline-flex"
             >
               {CTA_LABEL}
             </Link>
@@ -101,7 +101,7 @@ export default function Navbar() {
                 key={link.href}
                 href={hrefFor(link.href)}
                 onClick={() => setMobileOpen(false)}
-                className="block min-h-11 rounded-lg px-2 py-3 text-base text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
+                className="block min-h-11 rounded-lg px-2 py-3 text-base text-secondary-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 {link.label}
               </Link>
@@ -111,7 +111,7 @@ export default function Navbar() {
               data-track="cta_click"
               data-track-label="navbar"
               onClick={() => setMobileOpen(false)}
-              className="mt-3 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+              className="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
             >
               {CTA_LABEL}
             </Link>

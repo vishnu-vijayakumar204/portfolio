@@ -1,19 +1,20 @@
 import Link from "next/link";
+import { Gauge, Smartphone, Network } from "lucide-react";
 
 const CARDS = [
             {
-              icon: "⚡",
-              title: "Performance First",
+              Icon: Gauge,
+              title: "Performance",
               desc: "FCP/LCP optimisation, lazy loading, Core Web Vitals — measurable wins at Myntra scale.",
             },
             {
-              icon: "📱",
-              title: "Cross-Platform",
+              Icon: Smartphone,
+              title: "Cross-platform",
               desc: "React Native apps shipped to millions; web + mobile parity is a given, not a goal.",
             },
             {
-              icon: "🏗️",
-              title: "Scalable Systems",
+              Icon: Network,
+              title: "Scalable systems",
               desc: "Real-time content config across Myntra's entire consumer surface — home, SIS, PLP, PDP.",
             },
           ];
@@ -22,16 +23,16 @@ export default function About() {
   return (
     <section id="about" className="relative scroll-mt-20 px-4 py-20 sm:px-6 md:py-28 lg:px-8" style={{ backgroundColor: "var(--background)" }}>
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto mb-12 max-w-xl text-center">
-          <h2 className="mb-4 text-4xl font-extrabold md:text-5xl">
-            About <span className="text-primary">Me</span>
+        <div className="mb-12 max-w-xl">
+          <h2 className="mb-4 text-3xl font-medium tracking-tight md:text-4xl">
+            About me
           </h2>
-          <p className="text-lg text-muted-foreground">Technical Lead by day, product builder by night.</p>
+          <p className="text-lg text-muted-foreground">Technical Lead at Myntra, building products of my own on the side</p>
         </div>
 
-        <div className="mx-auto mb-10 max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8 md:p-10">
-          <h3 className="mb-5 text-lg font-bold text-primary">My Story</h3>
-          <div className="space-y-4 text-[15px] leading-relaxed text-foreground/80">
+        <div className="mb-10 max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8 md:p-10">
+          <h3 className="mb-5 text-lg font-medium text-foreground">Story</h3>
+          <div className="space-y-4 text-base leading-relaxed text-secondary-foreground">
             <p>
               I&apos;m a <strong className="text-foreground">Technical Lead at Myntra</strong> with
               7+ years of experience building web and mobile products at scale. I own the
@@ -52,15 +53,15 @@ export default function About() {
               senior engineering capacity for fast, high-performance web &amp; mobile apps.{" "}
               <Link href="/freelance" className="font-medium text-primary hover:underline">How that works</Link>.
             </p>
-            <p className="text-sm text-primary">React · React Native · Next.js · Node.js · GoLang · MongoDB · SQL</p>
+            <p className="font-mono text-xs text-muted-foreground">React · React Native · Next.js · Node.js · GoLang · MongoDB · SQL</p>
           </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-3">
           {CARDS.map((card) => (
             <div key={card.title} className="rounded-2xl border border-border bg-card p-6">
-              <div className="mb-3 text-3xl" aria-hidden="true">{card.icon}</div>
-              <h3 className="mb-2 font-bold text-foreground">{card.title}</h3>
+              <card.Icon size={18} strokeWidth={1.5} className="mb-4 text-muted-foreground" aria-hidden="true" />
+              <h3 className="mb-2 font-medium text-foreground">{card.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{card.desc}</p>
             </div>
           ))}
