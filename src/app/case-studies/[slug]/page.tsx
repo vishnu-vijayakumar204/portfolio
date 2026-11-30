@@ -113,19 +113,19 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             <p className="mb-3 text-sm font-medium text-foreground">Need something similar?</p>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href={study.service.href} className="inline-flex min-h-8 items-center gap-1.5 font-medium text-primary hover:underline">
+                <Link href={study.service.href} className="inline-flex min-h-8 items-center gap-2 font-medium text-primary hover:underline">
                   {study.service.label} <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </li>
               {study.related?.map((r) => (
                 <li key={r.href}>
-                  <Link href={r.href} className="inline-flex min-h-8 items-center gap-1.5 font-medium text-primary hover:underline">
+                  <Link href={r.href} className="inline-flex min-h-8 items-center gap-2 font-medium text-primary hover:underline">
                     {r.label} <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href={CONTACT_HREF} className="inline-flex min-h-8 items-center gap-1.5 font-medium text-primary hover:underline">
+                <Link href={CONTACT_HREF} className="inline-flex min-h-8 items-center gap-2 font-medium text-primary hover:underline">
                   Discuss a project <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </li>

@@ -151,9 +151,9 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 export function Breadcrumbs({ items }: { items: { name: string; href?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
-      <ol className="flex flex-wrap items-center gap-1.5">
+      <ol className="flex flex-wrap items-center gap-2">
         {items.map((it, i) => (
-          <li key={it.name} className="flex items-center gap-1.5">
+          <li key={it.name} className="flex items-center gap-2">
             {i > 0 && <span aria-hidden="true">/</span>}
             {it.href ? (
               <Link href={it.href} className="hover:text-foreground hover:underline">

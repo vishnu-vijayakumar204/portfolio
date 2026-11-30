@@ -20,7 +20,7 @@ const TIMELINE_OPTIONS = ["As soon as possible", "Within a month", "In 1–3 mon
 
 const FIELD =
   "w-full rounded-lg border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/50";
-const LABEL = "mb-1.5 block text-sm font-medium text-muted-foreground";
+const LABEL = "mb-2 block text-sm font-medium text-muted-foreground";
 
 const INITIAL = { name: "", email: "", company: "", building: "", help: "", timeline: "", budget: "" };
 

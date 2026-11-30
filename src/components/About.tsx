@@ -32,7 +32,7 @@ export default function About() {
 
         <div className="mb-10 max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-8 md:p-10">
           <h3 className="mb-5 text-lg font-medium text-foreground">Story</h3>
-          <div className="space-y-4 text-[15px] leading-relaxed text-secondary-foreground">
+          <div className="space-y-4 text-base leading-relaxed text-secondary-foreground">
             <p>
               I&apos;m a <strong className="text-foreground">Technical Lead at Myntra</strong> with
               7+ years of experience building web and mobile products at scale. I own the

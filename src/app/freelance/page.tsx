@@ -127,8 +127,8 @@ export default function FreelancePage() {
                 <p className="text-xs text-muted-foreground">{c.tech.join(" · ")}</p>
               </div>
               <div className="flex flex-wrap gap-3 md:flex-col">
-                <ButtonLink href={c.liveUrl} external className="!py-2.5">View live</ButtonLink>
-                <ButtonLink href={caseStudyPath(c.slug)} variant="secondary" className="!py-2.5">Case study</ButtonLink>
+                <ButtonLink href={c.liveUrl} external className="!py-2">View live</ButtonLink>
+                <ButtonLink href={caseStudyPath(c.slug)} variant="secondary" className="!py-2">Case study</ButtonLink>
               </div>
             </Card>
           ))}

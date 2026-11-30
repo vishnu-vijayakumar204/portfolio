@@ -83,7 +83,7 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   data-track="external_product_click"
                   data-track-label={p.title}
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground hover:text-primary"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground hover:text-primary"
                   aria-label={`View ${p.title} live (opens in a new tab)`}
                 >
                   View live <ArrowUpRight size={14} aria-hidden="true" />
@@ -92,7 +92,7 @@ export default function Projects() {
                   href={caseStudyPath(p.slug)}
                   data-track="project_click"
                   data-track-label={p.title}
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-secondary-foreground hover:text-foreground"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-secondary-foreground hover:text-foreground"
                   aria-label={`Read the ${p.title} case study`}
                 >
                   Case study <ArrowRight size={14} aria-hidden="true" />
@@ -145,7 +145,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       data-track="external_product_click"
                       data-track-label={w.title}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground hover:text-primary"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground hover:text-primary"
                       aria-label={`View ${w.title} live (opens in a new tab)`}
                     >
                       View live <ArrowUpRight size={14} aria-hidden="true" />
@@ -156,7 +156,7 @@ export default function Projects() {
                       href={w.caseStudy}
                       data-track="project_click"
                       data-track-label={w.title}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-secondary-foreground hover:text-foreground"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-secondary-foreground hover:text-foreground"
                       aria-label={`Read the ${w.title} case study`}
                     >
                       Case study <ArrowRight size={14} aria-hidden="true" />

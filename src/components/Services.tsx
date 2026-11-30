@@ -81,7 +81,7 @@ export default function Services() {
                   <li key={h} className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">{h}</li>
                 ))}
               </ul>
-              <Link href={svc.href} className="inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-foreground hover:text-primary">
+              <Link href={svc.href} className="inline-flex min-h-8 items-center gap-2 text-sm font-medium text-foreground hover:text-primary">
                 {svc.cta ?? "Learn more"} <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </article>
