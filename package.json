@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "cf:deploy": "npm run build:cf && wrangler deploy",
+    "preview": "npm run build:cf && wrangler dev",
+    "build:cf": "next build && rm -f out/blog/_.html out/blog/_.txt"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.3",
@@ -26,6 +29,7 @@
     "eslint-config-next": "^14.2.13",
     "postcss": "^8.4.47",
     "tailwindcss": "^4.3.3",
-    "typescript": "^5.6.2"
+    "typescript": "^5.6.2",
+    "wrangler": "^4.169.1"
   }
 }

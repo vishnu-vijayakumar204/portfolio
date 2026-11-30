@@ -9,7 +9,9 @@ import { Section, PageHero, Breadcrumbs, CtaBand } from "@/components/ui";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return POSTS.map((p) => ({ slug: p.slug }));
+  // Static export (Cloudflare) rejects an empty list. With no posts yet, emit one placeholder slug;
+  // getPost() returns undefined for it, so the page renders notFound() like any unknown slug.
+  return POSTS.length ? POSTS.map((p) => ({ slug: p.slug })) : [{ slug: "_" }];
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
